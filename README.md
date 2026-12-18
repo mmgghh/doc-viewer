@@ -15,6 +15,8 @@ Use Python 3.9 or later and Docker. The launcher pulls the pinned Zensical image
 ./serve-docs --lang en "/path/to/English Docs" /path/to/persian-docs
 ```
 
+You can also run `bash /path/to/doc-viewer/serve-docs /path/to/docs`.
+
 Open the URL printed by the launcher. The defaults are Persian for the interface, automatic reading direction, and port 8000. Set `DOCS_LANG` or `DOCS_PORT` to change the defaults. The preview listens on the loopback interface. Use `--host 0.0.0.0` to make it reachable from other machines.
 
 A single directory keeps its original page URLs. For multiple directories, each collection sits under its directory name as a URL prefix, with a suffix added when names collide. Relative Markdown links and images within each collection keep working. Existing `index.md` and `README.md` files can serve as landing pages. The viewer generates a home page when needed and mirrors source changes into a temporary preview directory.
