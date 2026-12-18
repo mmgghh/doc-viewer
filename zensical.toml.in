@@ -1,0 +1,29 @@
+[project]
+site_name = {site_name}
+extra_css = ["assets/stylesheets/viewer.css"]
+extra_javascript = ["assets/javascripts/reading-direction.js"]
+
+[project.theme]
+variant = "classic"
+custom_dir = "overrides"
+language = {language}
+{theme_direction}
+font = false
+features = ["navigation.top", "toc.follow"]
+
+[project.extra]
+reading_direction = {reading_direction}
+
+[project.markdown_extensions.attr_list]
+
+[project.markdown_extensions.md_in_html]
+
+[project.markdown_extensions.tables]
+
+[project.markdown_extensions.toc]
+permalink = true
+
+[[project.markdown_extensions."pymdownx.superfences".custom_fences]]
+name = "mermaid"
+class = "mermaid"
+format = "pymdownx.superfences.fence_code_format"

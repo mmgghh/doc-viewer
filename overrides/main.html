@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% set persian = config.theme.language == "fa" %}
+  {% set mode = config.extra.reading_direction %}
+  {% set page_direction = page.meta.direction if page and page.meta else none %}
+  {% set page_language = page.meta.lang if page and page.meta else none %}
+  <div class="reading-direction" role="group" aria-label="{{ 'جهت خواندن' if persian else 'Reading direction' }}" hidden>
+    <button type="button" data-reading-mode="auto">{{ 'خودکار' if persian else 'Auto' }}</button>
+    <button type="button" data-reading-mode="ltr">{{ 'چپ‌به‌راست' if persian else 'LTR' }}</button>
+    <button type="button" data-reading-mode="rtl">{{ 'راست‌به‌چپ' if persian else 'RTL' }}</button>
+  </div>
+  <div class="reading-content"
+       data-reading-site-mode="{{ mode }}"
+       data-reading-default="{{ page_direction if page_direction in ['ltr', 'rtl', 'auto'] else mode }}"
+       {% if page_language %}lang="{{ page_language }}"{% endif %}
+       {% if page_direction in ['ltr', 'rtl'] %}dir="{{ page_direction }}"{% endif %}>
+    {{ super() }}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {% if page and page.content and 'class="mermaid"' in page.content %}
+    <script src="{{ 'assets/js/mermaid.min.js' | url }}"></script>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

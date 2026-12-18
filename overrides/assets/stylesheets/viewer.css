@@ -1,0 +1,73 @@
+@font-face {
+  font-family: Vazir;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/Vazir-Thin-WOL.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: Vazir;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/Vazir-WOL.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: Vazir;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/Vazir-Bold-WOL.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --md-text-font: "Vazir";
+}
+
+.reading-direction {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-block-end: 0.8rem;
+}
+
+.reading-direction[hidden] {
+  display: none;
+}
+
+.reading-direction button {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.2rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.reading-direction button[aria-pressed="true"] {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+}
+
+.reading-direction button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.reading-content,
+.reading-content [dir] {
+  text-align: start;
+}
+
+.reading-content .mermaid,
+.reading-content pre,
+.reading-content code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.reading-content pre {
+  text-align: left;
+}
