@@ -2,7 +2,7 @@
 
 ## Scope and safety
 - Applies repository-wide to `doc-viewer`, a Python launcher and Zensical theme override bundle that previews one or more Markdown directories with mixed LTR/RTL content.
-- Never read, create, or commit `.env`/`.env.*` files or other secrets; `.env` and `.env.*` are gitignored.
+- `.env` and `.env.*` are gitignored local files.
 - Do not add generated preview or build artifacts to the repository.
 
 ## Stack and runtime
